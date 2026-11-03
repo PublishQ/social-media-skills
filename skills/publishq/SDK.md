@@ -40,7 +40,7 @@ for (const account of data.accounts) {
 | ------------ | ----------------------------------------------------------------------------------------------------- |
 | `posts`      | `list()`, `create(body)`, `get(id)`, `update(id, body)`, `delete(id)`, `removeAccount(id, accountId)` |
 | `accounts`   | `list()`, `getTikTokCreatorInfo(id)`                                                                  |
-| `media`      | `list()`, `upload(body)`, `get(id)`                                                                   |
+| `media`      | `list()`, `upload(body, { folderPath })`, `get(id)`, `delete(id)`, `listFolders()`, `move(body)`, `renameFolder(body)`, `previewFolderDeletion(path)`, `deleteFolder(body)` |
 | `workspaces` | `list()`, `create(body)`, `get(id)`                                                                   |
 
 These map one-to-one onto the steps in [SKILL.md](SKILL.md): `media.upload` is step

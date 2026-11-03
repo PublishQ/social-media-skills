@@ -5,7 +5,7 @@
 <h1 align="center">social-media-skills</h1>
 
 <p align="center">
-  <strong>Social media publishing skills for AI agents. One key posts and schedules to every account you have connected.</strong>
+  <strong>Social media publishing skills for AI agents. One sign-in posts and schedules to every account you have connected.</strong>
 </p>
 
 Agent skills for [PublishQ](https://publishq.com). Drop one into your agent and it
@@ -127,9 +127,14 @@ You can also invoke skills directly:
 
 ## What you need
 
-An API key from [API Keys](https://publishq.com/app/api-keys), and the
-social accounts you want to post to connected once in the dashboard. The agent never
-sees a platform password, only a key you can revoke.
+A PublishQ account, with the social accounts you want to post to connected once in
+the dashboard. The agent signs in through your browser: it gives you a link and a
+code, you click **Approve**, and that is the whole setup. It never sees a platform
+password or an API key, and you can disconnect it any time under
+[Connected apps](https://publishq.com/app/api-keys#connected-apps).
+
+Writing code or running a CI job instead? Those use an API key from
+[API Keys](https://publishq.com/app/api-keys).
 
 No developer account, no app review, and no tokens to keep alive per platform.
 

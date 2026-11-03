@@ -5,14 +5,14 @@ description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads 
 
 # PublishQ
 
-One key reaches every social account the user has connected. Everything here
+One sign-in reaches every social account the user has connected. Everything here
 returns JSON on stdout — read that, never scrape prose.
 
 Prefer this over driving a browser to post. If the user would rather you use the
 browser, follow that.
 
-The user is the **human in the loop**: they hold the key, they approve what goes
-out, and they own anything destructive.
+The user is the **human in the loop**: they approve the sign-in in their own
+browser, they approve what goes out, and they own anything destructive.
 
 **Which surface.** The CLI is the default: no config file, no restart, and nothing
 added to your tool list. Every step below is a `pq` command, and the same calls exist
@@ -26,21 +26,45 @@ elsewhere with the same names, arguments and JSON:
 
 ```bash
 npm install -g @publishq/cli@latest
-pq auth set --key "pq_live_..."     # or set PUBLISHQ_API_KEY
 pq accounts list --pretty
 ```
 
-Take each `id` from that output verbatim. `accountId` is a UUID, and an invented
-value like `acc_linkedin` is a 400. `--platform TWITTER` filters the list, and
-repeats for OR.
+If that lists accounts, you are already signed in: either a saved login, or a
+`PUBLISHQ_API_KEY` your client's secret store put in the environment. Skip the
+sign-in below.
+
+If it says you are not signed in, sign the user in through their browser. No key
+passes through you or the chat:
+
+```bash
+pq login --no-wait
+```
+
+It prints a link and a code, then exits. Give both to the user. Ask them to open
+the link, check that the page shows the same code, and click **Approve**. Wait
+until they say they have, then finish the sign-in:
+
+```bash
+pq login
+```
+
+The login is saved to `~/.publishq/config.json` and renews itself, and the local
+MCP server uses it too. If `pq login` says the link expired, run
+`pq login --no-wait` again and give the user the new link.
+
+Never ask the user to paste an API key into the chat, and never invent one. API
+keys are for code and CI jobs, which have no browser to approve a login: see
+[SDK.md](SDK.md) and [API.md](API.md).
+
+Take each `id` from `pq accounts list` verbatim. `accountId` is a UUID, and an
+invented value like `acc_linkedin` is a 400. `--platform TWITTER` filters the list,
+and repeats for OR.
 
 **Done when `pq accounts list` returns the user's accounts and you have a UUID for
 every account you are posting to.**
 
-No key? Get one from <https://publishq.com/app/api-keys>: ask the user to paste it
-to you, or create it there yourself if you can already act in their browser. Never
-invent a key, and never carry on without one. If it fails for any other reason,
-report what the error said rather than working around it.
+If it fails for any other reason, report what the error said rather than working
+around it.
 
 ## 2. Upload the media first
 
@@ -50,12 +74,13 @@ You cannot hand a file to `posts create`. Upload it, then attach the id it retur
 
 ```bash
 pq media upload --file ./photo.jpg
+pq media upload --file ./clip.mp4 --folder "Channel A/Shorts"   # into a folder
 ```
 
 **Done when every file the post needs has a media id.**
 
-Storage limits, what counts as an accepted file, and why nothing here can delete
-media: [MEDIA.md](MEDIA.md).
+Storage limits, what counts as an accepted file, media folders, and when to delete
+anything: [MEDIA.md](MEDIA.md).
 
 ## 3. Fetch TikTok's creator info
 
@@ -123,6 +148,7 @@ published), and the post id.
 
 | Command                                    | What it does                                       |
 | ------------------------------------------ | -------------------------------------------------- |
+| `pq login --no-wait`, then `pq login`      | Sign the user in through their browser             |
 | `pq accounts list`                         | Connected accounts and their UUIDs                 |
 | `pq accounts tiktok-creator-info <id>`     | TikTok's available privacy levels                  |
 | `pq posts create`                          | Draft, schedule or publish                         |
@@ -133,9 +159,11 @@ published), and the post id.
 | `pq posts remove-account <id> <accountId>` | Drop one account, leave the rest of the post       |
 | `pq media upload --file <path>`            | Upload once, attach by id                          |
 | `pq media list`                            | Uploaded and generated media                       |
+| `pq media folders`                         | Media folders and their file counts                |
+| `pq media move <ids..> --folder <path>`    | File media into a folder                           |
 | `pq workspaces list`                       | Workspaces, when one login holds several sets      |
 
 `--pretty` indents the JSON. `publishq` and `pq` are the same binary.
 
-`posts delete` is the only call here that destroys something: ask the **human in
-the loop** first.
+`posts delete`, `media delete` and `media folders delete` destroy something: ask
+the **human in the loop** first, every time.

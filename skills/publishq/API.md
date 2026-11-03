@@ -36,6 +36,12 @@ hand-writing one.
 | Drop one account       | `DELETE /posts/{id}/accounts/{accountId}` |
 | List media             | `GET /media`                              |
 | Read one media item    | `GET /media/{id}`                         |
+| Delete one media item  | `DELETE /media/{id}`                      |
+| List media folders     | `GET /media/folders`                      |
+| Move media to a folder | `POST /media/move`                        |
+| Rename a folder        | `POST /media/folders/rename`              |
+| Preview a folder delete | `GET /media/folders/delete-preview?path=` |
+| Delete a folder        | `POST /media/folders/delete`              |
 | Workspaces             | `GET /workspaces`, `POST /workspaces`     |
 
 `PATCH`, not `PUT`. A post is one object with an `accounts[]` array, so the fan-out
@@ -46,6 +52,10 @@ Every rule in [SKILL.md](SKILL.md) still applies: omitting both `scheduledAt` an
 `publishNow` saves a draft, media is uploaded before the post and attached by id,
 and TikTok needs its six settings.
 
-`DELETE /posts/{id}` is the one call that destroys something: ask the **human in
-the loop** first. There is no `DELETE` on `/media` at all — see
+`POST /media?folderPath=Channel%20A` uploads into a folder, and
+`GET /media?folderPath=Channel%20A` lists one. Folder rules are in
 [MEDIA.md](MEDIA.md).
+
+`DELETE /posts/{id}`, `DELETE /media/{id}` and `POST /media/folders/delete` destroy
+something: ask the **human in the loop** first. Always call the delete preview
+before deleting a folder, and send its `fileCount` as `expectedFileCount`.

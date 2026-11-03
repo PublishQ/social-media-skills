@@ -65,13 +65,52 @@ rather than pre-checking sizes. Three you will see:
   and expire after an hour. Attaching them to a post is what clears it, so finish
   the post you are building rather than re-uploading.
 
-## Nothing here deletes media
+## Folders
 
-There is no delete command in the CLI, no tool for it in MCP, and no `DELETE` on
-`/media` in the API — `media:write` is upload-only.
+The library can be organized into folders, for example one per channel, client or
+campaign. A folder is a path such as `Channel A/Shorts`, with names separated by
+`/`. The user sees the same folders in the web app, so file things where they
+expect them.
 
-That is not a gap to work around. Deleting a file is irreversible and the file is
-the user's, so the decision is theirs in the same way the crop is. When they want
-something gone, or have to clear space, point them at
-<https://publishq.com/app/media>. Do not hunt for an endpoint, and do not offer to
-do it for them.
+```bash
+pq media folders                                    # every folder, with file counts
+pq media list --folder "Channel A"                  # files directly in one folder
+pq media list --folder "Channel A" --include-subfolders
+pq media list --folder ""                           # files at the top level
+pq media upload --file ./clip.mp4 --folder "Channel A/Shorts"
+pq media move <id> [<id>...] --folder "Channel A/Shorts"    # or --top-level
+pq media folders rename "Channel A/Shorts" Reels
+```
+
+- Run `pq media folders` before you pick a folder, and use a path from it
+  verbatim. Names ignore capitals (`Shorts` and `shorts` are one folder), so a
+  near-match is refused with `media_folder_exists`, naming the existing spelling.
+- When the user names a folder that is not there ("the folder for this project"),
+  ask which one they mean, or confirm the new name before you create it.
+- A folder exists while a file is in it. Uploading or moving a file into a new
+  path creates it, and there is no separate create call.
+- Posts use media ids, never folders. Moving a file or renaming its folder never
+  changes a post.
+- A rename onto a name already taken at that level is refused with
+  `media_folder_exists`: pick another name or ask the user.
+
+## Deleting media is the user's call
+
+Deleting is irreversible and the files are the user's. Only delete when the user
+asked for it, and say exactly what will go before you do.
+
+- `pq media delete <id>` deletes one file. It is refused while a draft or scheduled
+  post uses the file.
+- Deleting a folder deletes every file in it and in its subfolders. Always preview
+  first, show the user the numbers, and wait for a yes:
+
+```bash
+pq media folders preview-delete "Channel A"
+# {"path":"Channel A","fileCount":12,"subfolderCount":2,"keptCount":1}
+pq media folders delete "Channel A" --expected-file-count 12
+```
+
+Files a draft or scheduled post still uses (`keptCount`) are kept, so those posts
+can still publish. If the folder changed since the preview, nothing is deleted and
+you get `media_folder_changed` with the new counts: show them to the user again.
+To keep some files, move them out of the folder first.

@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "social-media-skills",
-      "description": "Give your agent one API key that posts, schedules, drafts, reschedules and cancels across every social account you have connected. Works through the PublishQ CLI, MCP server, SDK or REST API, with per-platform rules and media handling included.",
+      "description": "Sign your agent in once through your browser, and it posts, schedules, drafts, reschedules and cancels across every social account you have connected. Works through the PublishQ CLI, MCP server, SDK or REST API, with per-platform rules, media folders and media handling included.",
       "source": "./"
     }
   ]

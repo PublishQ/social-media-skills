@@ -6,10 +6,19 @@ list.
 
 ## Register the server
 
-Three facts are the whole of it: the command is `npx -y @publishq/mcp@latest`, the
-transport is **stdio**, and `PUBLISHQ_API_KEY` goes in that server's environment.
-There is no HTTP endpoint and no `Authorization` header. The server refuses to start
-without the key.
+There are two servers with the same tools. Neither needs a key in the chat or in
+a config file.
+
+**Hosted.** Add `https://publishq.com/mcp` as a remote MCP server. On first use the
+client opens PublishQ in the user's browser: they sign in, choose what it may do,
+and click **Approve**. Nothing to install.
+
+**Local.** The command is `npx -y @publishq/mcp@latest` over **stdio**. It uses the
+CLI's login, so sign the user in first with step 1 of [SKILL.md](SKILL.md), running
+the CLI through npx: `npx -y @publishq/cli@latest login --no-wait`, then the same
+command without `--no-wait`. When `PUBLISHQ_API_KEY` is already in the environment
+(a client's secret store or a CI job put it there), the server reads it and no
+sign-in is needed. With no shell to run the login in, use the hosted server.
 
 Most clients take this block, in a JSON file they name themselves:
 
@@ -18,17 +27,29 @@ Most clients take this block, in a JSON file they name themselves:
   "mcpServers": {
     "publishq": {
       "command": "npx",
-      "args": ["-y", "@publishq/mcp@latest"],
-      "env": { "PUBLISHQ_API_KEY": "pq_live_..." }
+      "args": ["-y", "@publishq/mcp@latest"]
     }
   }
 }
 ```
 
-Some take an `mcp add` subcommand instead, and Codex wants the same four values as
-TOML. Whichever your client uses, it is those four values: name, command, args, env.
+Some take an `mcp add` subcommand instead, and Codex wants the same values as
+TOML. Whichever your client uses, it is three values: name, command, args.
 
 Then restart the client, or reload its MCP servers, or the tools do not appear.
+
+**Uploading on the hosted server.** It cannot read your disk, so
+`publishq_upload_media` there takes a public `url` or a file the user attached in
+the chat. For a file on the machine you run commands on, call
+`publishq_create_media_upload`, then send the file with a `PUT` to the `uploadUrl`
+it returns, with the same `Content-Type` and no `Authorization` header:
+
+```bash
+curl -X PUT -H "Content-Type: image/jpeg" --upload-file ./photo.jpg "<uploadUrl>"
+```
+
+Attach the media id it returned to the post. That file lands at the top level; move
+it into a folder with `publishq_move_media` once a post uses it.
 
 ## Tool per step
 
@@ -38,6 +59,7 @@ same JSON.
 | Step                   | CLI                               | Tool                               |
 | ---------------------- | --------------------------------- | ---------------------------------- |
 | 1. Accounts and ids    | `pq accounts list`                | `publishq_list_accounts`           |
+| 1. Sign in             | `pq login --no-wait`              | none (see above)                   |
 | 2. Upload media        | `pq media upload --file <path>`   | `publishq_upload_media`            |
 | 3. TikTok creator info | `pq accounts tiktok-creator-info` | `publishq_get_tiktok_creator_info` |
 | 4. Create the post     | `pq posts create`                 | `publishq_create_post`             |
@@ -48,12 +70,24 @@ same JSON.
 | Drop one account       | `pq posts remove-account`         | `publishq_remove_post_account`     |
 | List media             | `pq media list`                   | `publishq_list_media`              |
 | Read one media item    | `pq media get <id>`               | `publishq_get_media`               |
+| Delete one media item  | `pq media delete <id>`            | `publishq_delete_media`            |
+| List media folders     | `pq media folders`                | `publishq_list_media_folders`      |
+| Move media to a folder | `pq media move <ids..>`           | `publishq_move_media`              |
+| Rename a folder        | `pq media folders rename`         | `publishq_rename_media_folder`     |
+| Preview a folder delete | `pq media folders preview-delete` | `publishq_preview_media_folder_deletion` |
+| Delete a folder        | `pq media folders delete`         | `publishq_delete_media_folder`     |
 | Workspaces             | `pq workspaces list`              | `publishq_list_workspaces`         |
 
 `publishq_get_workspace` and `publishq_create_workspace` exist too, for a login
 holding several sets of accounts.
 
-`publishq_create_post` takes `mediaIds`, and takes every account in one call — the
-fan-out rule in step 4 of [SKILL.md](SKILL.md) is the same here. `publishq_delete_post`
-is the one destructive tool: ask the **human in the loop** first, and leave it out
-of your allowlist if the user wants it unavailable.
+`publishq_create_post` takes `mediaIds`, and takes every account in one call. The
+fan-out rule in step 4 of [SKILL.md](SKILL.md) is the same here.
+`publishq_upload_media` and `publishq_list_media` take a `folderPath`, see
+[MEDIA.md](MEDIA.md).
+
+`publishq_delete_post`, `publishq_delete_media` and `publishq_delete_media_folder`
+are destructive: ask the **human in the loop** first, and leave them out of your
+allowlist if the user wants them unavailable. Before `publishq_delete_media_folder`,
+call `publishq_preview_media_folder_deletion` and pass its `fileCount` as
+`expectedFileCount`.
