@@ -1,6 +1,6 @@
 ---
 name: publishq
-description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ. Use when the user wants something published, scheduled, or drafted to a social platform, or wants to edit, reschedule, or cancel a post already queued.
+description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ. Use when the user wants something published, scheduled, or drafted to a social platform, wants to edit, reschedule, cancel or retry a post, asks how a post or an account is doing (views, likes, followers), or asks what is left on their plan.
 ---
 
 # PublishQ
@@ -144,6 +144,43 @@ loop** to reconnect the account — say so instead of retrying.
 Name the accounts you reached, the state (draft, scheduled for a stated time, or
 published), and the post id.
 
+## 6. After it goes out
+
+**A post failed.** `pq posts list --status FAILED` lists every post with at least
+one failed account. Each failed account carries a `failure` object: read it before
+retrying.
+
+- `checkPlatformFirst: true` means the post may already be live. Ask the user to
+  check the profile first, because a retry can publish it twice.
+- `canRetry: false` means the same request will be refused again. Fix the cause
+  first: a dead token needs the **human in the loop** to reconnect the account.
+
+Then retry that one account:
+
+```bash
+pq posts retry <postId> <accountId>
+```
+
+**How a post or an account is doing.**
+
+```bash
+pq posts analytics <postId>                  # totals, per account, and history
+pq posts analytics <postId> <accountId>      # one account
+pq accounts analytics <accountId>            # followers and history, last 30 days
+pq accounts analytics <accountId> --from 2026-10-01T00:00:00Z --to 2026-11-01T00:00:00Z
+```
+
+On accounts, `subscribers` is the follower count on every platform.
+`value - valueAtStart` is the change across the window. Every answer carries
+`lastSyncedAt`, the moment PublishQ last read the numbers from the platform: tell
+the user the figures are as of that time.
+
+**A request was refused with a limit error.** `pq usage` shows the plan, the
+billing cycle, and how much of each limit is used: posts this cycle, drafts,
+accounts, workspaces, seats, storage and each account's daily posting limit. Tell
+the user which limit was hit and when it resets (`cycle.end` for posts, the next
+day for daily limits).
+
 ## Commands
 
 | Command                                    | What it does                                       |
@@ -157,11 +194,17 @@ published), and the post id.
 | `pq posts update <id>`                     | Change content or time before it fires             |
 | `pq posts delete <id>`                     | Cancel a draft or scheduled post — **destructive** |
 | `pq posts remove-account <id> <accountId>` | Drop one account, leave the rest of the post       |
+| `pq posts list --status FAILED`            | Posts with at least one failed account             |
+| `pq posts retry <id> <accountId>`          | Publish a failed account again                     |
+| `pq posts analytics <id> [accountId]`      | Views, likes, comments and shares, with history    |
+| `pq accounts analytics <id>`               | Followers and other account numbers, with history  |
 | `pq media upload --file <path>`            | Upload once, attach by id                          |
 | `pq media list`                            | Uploaded and generated media                       |
 | `pq media folders`                         | Media folders and their file counts                |
 | `pq media move <ids..> --folder <path>`    | File media into a folder                           |
 | `pq workspaces list`                       | Workspaces, when one login holds several sets      |
+| `pq accounts move <ids..> --workspace-id <id>` | Move accounts to a workspace (`--detach` for none) |
+| `pq usage`                                 | Plan limits and how much of each is used           |
 
 `--pretty` indents the JSON. `publishq` and `pq` are the same binary.
 

@@ -68,6 +68,11 @@ same JSON.
 | Edit before it fires   | `pq posts update <id>`            | `publishq_update_post`             |
 | Cancel a post          | `pq posts delete <id>`            | `publishq_delete_post`             |
 | Drop one account       | `pq posts remove-account`         | `publishq_remove_post_account`     |
+| Failed posts           | `pq posts list --status FAILED`   | `publishq_list_posts` with `status` |
+| Retry a failed account | `pq posts retry`                  | `publishq_retry_post_account`      |
+| Post analytics         | `pq posts analytics <id>`         | `publishq_get_post_analytics`      |
+| Post analytics, one account | `pq posts analytics <id> <accountId>` | `publishq_get_post_account_analytics` |
+| Account analytics      | `pq accounts analytics <id>`      | `publishq_get_account_analytics`   |
 | List media             | `pq media list`                   | `publishq_list_media`              |
 | Read one media item    | `pq media get <id>`               | `publishq_get_media`               |
 | Delete one media item  | `pq media delete <id>`            | `publishq_delete_media`            |
@@ -77,6 +82,8 @@ same JSON.
 | Preview a folder delete | `pq media folders preview-delete` | `publishq_preview_media_folder_deletion` |
 | Delete a folder        | `pq media folders delete`         | `publishq_delete_media_folder`     |
 | Workspaces             | `pq workspaces list`              | `publishq_list_workspaces`         |
+| Move accounts          | `pq accounts move`                | `publishq_move_accounts`           |
+| Plan limits and usage  | `pq usage`                        | `publishq_get_usage`               |
 
 `publishq_get_workspace` and `publishq_create_workspace` exist too, for a login
 holding several sets of accounts.

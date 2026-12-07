@@ -24,7 +24,7 @@ Keep the key server-side. It carries the user's whole posting capability, so it
 belongs in an environment variable on a server, never in a browser bundle, a mobile
 app or a committed file.
 
-## The four namespaces
+## The namespaces
 
 Every method returns `{ data, error }` — check `error` rather than catching:
 
@@ -38,13 +38,15 @@ for (const account of data.accounts) {
 
 | Namespace    | Methods                                                                                               |
 | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `posts`      | `list()`, `create(body)`, `get(id)`, `update(id, body)`, `delete(id)`, `removeAccount(id, accountId)` |
-| `accounts`   | `list()`, `getTikTokCreatorInfo(id)`                                                                  |
+| `posts`      | `list({ status })`, `create(body)`, `get(id)`, `update(id, body)`, `delete(id)`, `removeAccount(id, accountId)`, `retryAccount(id, accountId)`, `getAnalytics(id)`, `getAccountAnalytics(id, accountId)` |
+| `accounts`   | `list()`, `getTikTokCreatorInfo(id)`, `getAnalytics(id, { from, to })`, `move({ accountIds, workspaceId })` |
 | `media`      | `list()`, `upload(body, { folderPath })`, `get(id)`, `delete(id)`, `listFolders()`, `move(body)`, `renameFolder(body)`, `previewFolderDeletion(path)`, `deleteFolder(body)` |
 | `workspaces` | `list()`, `create(body)`, `get(id)`                                                                   |
+| `usage`      | `get()`                                                                                               |
 
 These map one-to-one onto the steps in [SKILL.md](SKILL.md): `media.upload` is step
-2, `accounts.getTikTokCreatorInfo` is step 3, `posts.create` is step 4. Every rule
+2, `accounts.getTikTokCreatorInfo` is step 3, `posts.create` is step 4, and the
+retry, analytics and usage calls are step 6. Every rule
 there still applies — a draft is the default, one `create` call takes every account,
 and TikTok needs its six settings.
 
