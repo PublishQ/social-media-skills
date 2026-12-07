@@ -29,7 +29,7 @@ HTTP.
 
 | Skill                           | What it does                                               |
 | ------------------------------- | ---------------------------------------------------------- |
-| [`publishq`](./skills/publishq) | Post, schedule, draft, reschedule and cancel social posts. |
+| [`publishq`](./skills/publishq) | Post, schedule, draft, reschedule, cancel and retry social posts, read their analytics, and check plan limits. |
 
 ## Installation
 
@@ -117,6 +117,12 @@ Ask for what you want. The skill fires on its own:
 
 "Cancel whatever is going out tomorrow"
 → finds it and cancels before it publishes
+
+"How did last week's video do?"
+→ views, likes and comments per account, and when they were last synced
+
+"Anything fail? Retry it"
+→ lists failed posts, checks why, retries the ones that can go out
 ```
 
 You can also invoke skills directly:
