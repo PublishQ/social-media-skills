@@ -48,7 +48,9 @@ hand-writing one.
 | Preview a folder delete | `GET /media/folders/delete-preview?path=` |
 | Delete a folder        | `POST /media/folders/delete`              |
 | Workspaces             | `GET /workspaces`, `POST /workspaces`     |
-| Move accounts          | `POST /accounts/move`                     |
+| Delete a workspace     | `DELETE /workspaces/{id}`                 |
+| Move accounts in       | `POST /workspaces/{id}/accounts`          |
+| Take accounts out      | `POST /workspaces/{id}/accounts/remove`   |
 | Plan limits and usage  | `GET /usage`                              |
 
 `PATCH`, not `PUT`. A post is one object with an `accounts[]` array, so the fan-out
@@ -63,6 +65,6 @@ and TikTok needs its six settings.
 `GET /media?folderPath=Channel%20A` lists one. Folder rules are in
 [MEDIA.md](MEDIA.md).
 
-`DELETE /posts/{id}`, `DELETE /media/{id}` and `POST /media/folders/delete` destroy
-something: ask the **human in the loop** first. Always call the delete preview
+`DELETE /posts/{id}`, `DELETE /media/{id}`, `POST /media/folders/delete` and
+`DELETE /workspaces/{id}` destroy something: ask the **human in the loop** first. Always call the delete preview
 before deleting a folder, and send its `fileCount` as `expectedFileCount`.

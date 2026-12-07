@@ -82,7 +82,9 @@ same JSON.
 | Preview a folder delete | `pq media folders preview-delete` | `publishq_preview_media_folder_deletion` |
 | Delete a folder        | `pq media folders delete`         | `publishq_delete_media_folder`     |
 | Workspaces             | `pq workspaces list`              | `publishq_list_workspaces`         |
-| Move accounts          | `pq accounts move`                | `publishq_move_accounts`           |
+| Move accounts in       | `pq workspaces move-accounts`     | `publishq_move_accounts_to_workspace` |
+| Take accounts out      | `pq workspaces remove-accounts`   | `publishq_remove_accounts_from_workspace` |
+| Delete a workspace     | `pq workspaces delete <id>`       | `publishq_delete_workspace`        |
 | Plan limits and usage  | `pq usage`                        | `publishq_get_usage`               |
 
 `publishq_get_workspace` and `publishq_create_workspace` exist too, for a login
@@ -93,8 +95,8 @@ fan-out rule in step 4 of [SKILL.md](SKILL.md) is the same here.
 `publishq_upload_media` and `publishq_list_media` take a `folderPath`, see
 [MEDIA.md](MEDIA.md).
 
-`publishq_delete_post`, `publishq_delete_media` and `publishq_delete_media_folder`
-are destructive: ask the **human in the loop** first, and leave them out of your
+`publishq_delete_post`, `publishq_delete_media`, `publishq_delete_media_folder` and
+`publishq_delete_workspace` are destructive: ask the **human in the loop** first, and leave them out of your
 allowlist if the user wants them unavailable. Before `publishq_delete_media_folder`,
 call `publishq_preview_media_folder_deletion` and pass its `fileCount` as
 `expectedFileCount`.

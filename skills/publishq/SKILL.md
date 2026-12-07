@@ -203,10 +203,16 @@ day for daily limits).
 | `pq media folders`                         | Media folders and their file counts                |
 | `pq media move <ids..> --folder <path>`    | File media into a folder                           |
 | `pq workspaces list`                       | Workspaces, when one login holds several sets      |
-| `pq accounts move <ids..> --workspace-id <id>` | Move accounts to a workspace (`--detach` for none) |
+| `pq workspaces move-accounts <id> <accountIds..>` | Move accounts into a workspace                |
+| `pq workspaces remove-accounts <id> <accountIds..>` | Take accounts out of a workspace            |
+| `pq workspaces delete <id>`                | Delete a workspace — **destructive**               |
 | `pq usage`                                 | Plan limits and how much of each is used           |
 
 `--pretty` indents the JSON. `publishq` and `pq` are the same binary.
 
-`posts delete`, `media delete` and `media folders delete` destroy something: ask
-the **human in the loop** first, every time.
+`posts delete`, `media delete`, `media folders delete` and `workspaces delete`
+destroy something: ask the **human in the loop** first, every time. Deleting a
+workspace keeps its accounts connected, in no workspace.
+
+An account belongs to one workspace, so `workspaces move-accounts` takes each
+account out of the workspace it was in.
