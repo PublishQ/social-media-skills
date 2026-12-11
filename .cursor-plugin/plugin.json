@@ -1,0 +1,17 @@
+{
+  "name": "social-media-skills",
+  "displayName": "PublishQ",
+  "version": "0.1.0",
+  "description": "Social media publishing skills for AI agents. Post, schedule and draft to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ.",
+  "author": {
+    "name": "PublishQ",
+    "url": "https://publishq.com"
+  },
+  "homepage": "https://publishq.com/agents",
+  "repository": "https://github.com/PublishQ/social-media-skills",
+  "license": "Apache-2.0",
+  "keywords": ["social-media", "scheduling", "publishing", "mcp"],
+  "logo": "assets/logo.svg",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
