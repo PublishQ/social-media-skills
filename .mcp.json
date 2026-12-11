@@ -1,0 +1,10 @@
+{
+  "$schema": "https://open-plugins.com/schema/mcp.json",
+  "mcpServers": {
+    "publishq": {
+      "type": "http",
+      "url": "https://publishq.com/mcp",
+      "description": "PublishQ hosted MCP server. Schedule and publish social media posts, organize media and manage workspaces. Sign in with OAuth on first use, or pass a PublishQ API key from https://publishq.com/app/api-keys as `Authorization: Bearer <key>`."
+    }
+  }
+}
