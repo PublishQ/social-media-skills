@@ -211,7 +211,9 @@ day for daily limits).
 `--pretty` indents the JSON. `publishq` and `pq` are the same binary.
 
 `posts delete`, `media delete`, `media folders delete` and `workspaces delete`
-destroy something: ask the **human in the loop** first, every time. Deleting a
+destroy something, and `workspaces move-accounts` and `workspaces remove-accounts`
+change where the user's accounts live: ask the **human in the loop** first, every
+time. Deleting a
 workspace keeps its accounts connected, in no workspace.
 
 An account belongs to one workspace, so `workspaces move-accounts` takes each

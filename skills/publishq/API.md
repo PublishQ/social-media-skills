@@ -11,10 +11,12 @@ else:
 Writing PublishQ into a TypeScript or JavaScript codebase? Use the SDK instead —
 [SDK.md](SDK.md). It is this API with types and no request plumbing.
 
-Base URL `https://publishq.com/api/v1`, and every request carries:
+Base URL `https://publishq.com/api/v1`, and every request carries the key from the
+`PUBLISHQ_API_KEY` environment variable, which the user sets in their platform's
+secret store. Never put the key in the chat, in code, or in a file you write:
 
 ```
-Authorization: Bearer pq_live_...
+Authorization: Bearer $PUBLISHQ_API_KEY
 ```
 
 The contract, with every field and response shape, is

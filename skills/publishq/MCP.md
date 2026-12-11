@@ -6,7 +6,9 @@ list.
 
 ## Register the server
 
-There are two servers with the same tools. Neither needs a key in the chat or in
+Registering a server changes the user's client configuration, so ask the user
+first, and let them add it themselves if they prefer: give them the URL or the
+block below. There are two servers with the same tools. Neither needs a key in the chat or in
 a config file.
 
 **Hosted.** Add `https://publishq.com/mcp` as a remote MCP server. On first use the
@@ -36,7 +38,8 @@ Most clients take this block, in a JSON file they name themselves:
 Some take an `mcp add` subcommand instead, and Codex wants the same values as
 TOML. Whichever your client uses, it is three values: name, command, args.
 
-Then restart the client, or reload its MCP servers, or the tools do not appear.
+Then ask the user to restart the client, or reload its MCP servers, or the tools do
+not appear.
 
 **Uploading on the hosted server.** It cannot read your disk, so
 `publishq_upload_media` there takes a public `url` or a file the user attached in
