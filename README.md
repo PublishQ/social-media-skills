@@ -62,7 +62,11 @@ The CLI detects which agents you have and asks where to put it. Claude Code gets
 > npx skills add PublishQ/social-media-skills --skill publishq -a claude-code
 > ```
 
-### Option 2: Claude Code plugin
+### Option 2: Kiro (MCP server)
+
+[Add PublishQ to Kiro](https://kiro.dev/launch/mcp/add?name=publishq&config=%7B%22url%22%3A%20%22https%3A//publishq.com/mcp%22%2C%20%22disabled%22%3A%20false%2C%20%22autoApprove%22%3A%20%5B%5D%7D) installs the hosted MCP server (`https://publishq.com/mcp`) in one click. Kiro opens PublishQ in your browser to sign in on first use.
+
+### Option 3: Claude Code plugin
 
 Install through Claude Code's own plugin system:
 
@@ -74,14 +78,14 @@ Install through Claude Code's own plugin system:
 /plugin install social-media-skills
 ```
 
-### Option 3: Clone and copy
+### Option 4: Clone and copy
 
 ```bash
 git clone https://github.com/PublishQ/social-media-skills.git
 cp -r social-media-skills/skills/* .agents/skills/
 ```
 
-### Option 4: Git submodule
+### Option 5: Git submodule
 
 Pins a version and updates on your say-so, which is worth it when a team shares the
 same instructions:
@@ -93,7 +97,7 @@ git submodule add https://github.com/PublishQ/social-media-skills.git .agents/so
 Then point your agent at `.agents/social-media-skills/skills/`, and
 `git submodule update --remote` when you want the latest.
 
-### Option 5: Fork and customise
+### Option 6: Fork and customise
 
 Fork it, change the copy to match how your team posts, and install from your fork.
 Everything here is markdown, so a fork stays readable and merges cleanly.
@@ -149,3 +153,8 @@ No developer account, no app review, and no tokens to keep alive per platform.
 - [publishq.com/docs](https://publishq.com/docs) for the API, CLI, MCP and SDK references
 - [publishq.com/openapi.yaml](https://publishq.com/openapi.yaml) for the contract
 - [publishq.com/agents](https://publishq.com/agents) for per-agent setup
+
+## Privacy and support
+
+- Privacy policy: https://publishq.com/privacy
+- Support: hello@publishq.com
