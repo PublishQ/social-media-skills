@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "publishq",
+  "displayName": "PublishQ",
+  "version": "1.0.0",
+  "description": "Schedule and publish social media posts to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky, read post analytics and retry failed posts, through PublishQ.",
+  "author": {
+    "name": "PublishQ",
+    "url": "https://publishq.com",
+    "email": "hello@publishq.com"
+  },
+  "keywords": [
+    "social media",
+    "schedule post",
+    "publish post",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "linkedin",
+    "twitter",
+    "facebook",
+    "threads",
+    "bluesky",
+    "publishq"
+  ],
+  "homepage": "https://publishq.com/agents",
+  "repository": "https://github.com/PublishQ/social-media-skills",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg"
+}
