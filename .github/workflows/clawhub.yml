@@ -1,0 +1,67 @@
+name: ClawHub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "README.md"
+      - "assets/**"
+      - ".mcp.json"
+      - ".claude-plugin/**"
+      - ".cursor-plugin/**"
+      - ".plugin/**"
+      - ".github/workflows/clawhub.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "README.md"
+      - "assets/**"
+      - ".mcp.json"
+      - ".claude-plugin/**"
+      - ".cursor-plugin/**"
+      - ".plugin/**"
+      - ".github/workflows/clawhub.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clawhub-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLAWHUB_DISABLE_TELEMETRY: "1"
+      PUBLISH: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install -g clawhub@0.28.0
+
+      - name: Sign in to ClawHub
+        if: env.PUBLISH == 'true'
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+        run: clawhub login --token "$CLAWHUB_TOKEN"
+
+      - name: Publish the skill
+        run: |
+          flags="--dry-run"
+          if [ "$PUBLISH" = "true" ]; then flags=""; fi
+          clawhub skill publish ./skills/publishq --slug social-media-skills --name PublishQ $flags
+
+      - name: Publish the plugin
+        run: |
+          latest=$(clawhub package inspect publishq --json | jq -r '.package.latestVersion')
+          next=$(echo "$latest" | awk -F. -v OFS=. '{$3 += 1; print}')
+          flags="--dry-run"
+          if [ "$PUBLISH" = "true" ]; then flags="--wait --wait-timeout 1200"; fi
+          clawhub package publish . --family bundle-plugin --name publishq --display-name PublishQ --version "$next" $flags
