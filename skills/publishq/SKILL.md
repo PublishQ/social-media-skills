@@ -1,6 +1,6 @@
 ---
 name: publishq
-description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ, and manage the media, folders and workspaces behind those posts. Use when the user wants something published, scheduled, or drafted to a social platform, wants to edit, reschedule, cancel or retry a post, asks how a post or an account is doing (views, likes, followers), asks what is left on their plan, or wants to upload, organize or delete media, delete a workspace, or move accounts in or out of workspaces. Deleting anything and moving accounts always waits for the user's OK.
+description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ, and manage the media, folders and workspaces behind those posts. Use when the user wants something published, scheduled, or drafted to a social platform, wants to edit, reschedule, cancel or retry a post, asks how a post or an account is doing (views, likes, followers), asks what is left on their plan, or wants to upload, organize or delete media, create or delete workspaces, or move accounts in or out of them. Deleting anything and moving accounts always waits for the user's OK.
 metadata:
   openclaw:
     homepage: https://publishq.com/openclaw
