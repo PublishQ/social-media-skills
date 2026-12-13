@@ -1,6 +1,12 @@
-# PublishQ
+<p align="center">
+  <img src="https://publishq.com/favicon.svg" width="80" alt="PublishQ logo" />
+</p>
 
-Social media publishing skills for AI agents. One sign-in posts and schedules to every account you have connected.
+<h1 align="center">social-media-skills</h1>
+
+<p align="center">
+  <strong>Social media publishing skills for AI agents. One sign-in posts and schedules to every account you have connected.</strong>
+</p>
 
 Agent skills for [PublishQ](https://publishq.com). Drop one into your agent and it
 can publish, schedule and draft to Instagram, TikTok, YouTube, X, LinkedIn,
