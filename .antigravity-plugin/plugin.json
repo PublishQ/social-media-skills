@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "publishq",
+  "displayName": "PublishQ",
+  "version": "1.0.0",
+  "description": "Post and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky from your agent, with one PublishQ sign-in.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Show the social accounts I have connected to PublishQ",
+    "Schedule a post about this release for tomorrow at 10am on all my accounts",
+    "How did my last 5 posts perform?"
+  ],
+  "author": {
+    "name": "PublishQ",
+    "url": "https://publishq.com"
+  },
+  "homepage": "https://publishq.com/agents",
+  "repository": "https://github.com/PublishQ/social-media-skills",
+  "license": "Apache-2.0",
+  "keywords": ["social-media", "scheduling", "instagram", "tiktok", "youtube", "linkedin", "x", "mcp"]
+}
