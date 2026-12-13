@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://publishq.com/favicon.svg" width="80" alt="PublishQ logo" />
+  <img src="https://raw.githubusercontent.com/PublishQ/social-media-skills/main/assets/icon.png" width="80" alt="PublishQ logo" />
 </p>
 
 <h1 align="center">social-media-skills</h1>
