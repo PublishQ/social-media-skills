@@ -1,7 +1,14 @@
 ---
 name: publishq
 description: Post to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads and Bluesky through PublishQ. Use when the user wants something published, scheduled, or drafted to a social platform, wants to edit, reschedule, cancel or retry a post, asks how a post or an account is doing (views, likes, followers), or asks what is left on their plan.
-metadata: {"openclaw": {"homepage": "https://publishq.com/openclaw", "primaryEnv": "PUBLISHQ_API_KEY", "envVars": [{"name": "PUBLISHQ_API_KEY", "required": false, "description": "Optional PublishQ API key from https://publishq.com/app/api-keys, for code and CI. Without it, pq login signs in through the browser."}]}}
+metadata:
+  openclaw:
+    homepage: https://publishq.com/openclaw
+    primaryEnv: PUBLISHQ_API_KEY
+    envVars:
+      - name: PUBLISHQ_API_KEY
+        required: false
+        description: Optional PublishQ API key from https://publishq.com/app/api-keys, for code and CI. Without it, pq login signs in through the browser.
 ---
 
 # [PublishQ](https://publishq.com)
