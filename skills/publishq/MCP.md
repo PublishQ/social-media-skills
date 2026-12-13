@@ -13,7 +13,8 @@ a config file.
 
 **Hosted.** Add `https://publishq.com/mcp` as a remote MCP server. On first use the
 client opens PublishQ in the user's browser: they sign in, choose what it may do,
-and click **Approve**. Nothing to install.
+and click **Approve**. Nothing to install. Gemini CLI waits for the user to run
+`/mcp auth publishq` before it opens the browser.
 
 **Local.** The command is `npx -y @publishq/mcp@latest` over **stdio**. It uses the
 CLI's login, so sign the user in first with step 1 of [SKILL.md](SKILL.md), running
