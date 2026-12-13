@@ -74,14 +74,24 @@ Install through Claude Code's own plugin system:
 /plugin install social-media-skills
 ```
 
-### Option 3: Clone and copy
+### Option 3: Antigravity plugin
+
+Installs the skill and the PublishQ MCP server in one go:
+
+```bash
+agy plugin install https://github.com/PublishQ/social-media-skills
+```
+
+Then open `/plugin`, expand **publishq** and choose **Sign in**.
+
+### Option 4: Clone and copy
 
 ```bash
 git clone https://github.com/PublishQ/social-media-skills.git
 cp -r social-media-skills/skills/* .agents/skills/
 ```
 
-### Option 4: Git submodule
+### Option 5: Git submodule
 
 Pins a version and updates on your say-so, which is worth it when a team shares the
 same instructions:
@@ -93,7 +103,7 @@ git submodule add https://github.com/PublishQ/social-media-skills.git .agents/so
 Then point your agent at `.agents/social-media-skills/skills/`, and
 `git submodule update --remote` when you want the latest.
 
-### Option 5: Fork and customise
+### Option 6: Fork and customise
 
 Fork it, change the copy to match how your team posts, and install from your fork.
 Everything here is markdown, so a fork stays readable and merges cleanly.
