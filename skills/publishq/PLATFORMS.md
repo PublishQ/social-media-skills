@@ -10,9 +10,10 @@ four"), or when an error points at that platform. TikTok is the one exception, a
 it is step 3 of [SKILL.md](SKILL.md): it needs a live call whose result you pass
 back.
 
-When a post fails, look the error up on that platform's errors page,
-`https://publishq.com/<platform>-errors` (for example `tiktok-errors`, or
-`twitter-errors` for X), before retrying.
+When a post fails, look up the account's `errorMessage` (what the platform said,
+including any error code in it) on `https://publishq.com/<platform>-errors`, where
+`<platform>` is the account's `platform` in lowercase (`twitter-errors` for X),
+before retrying. Search for that text, not `failure.title`.
 
 Media is prepared for you — format converted, oversized scaled down, heavy files
 compressed, per platform, transparency kept. Never edit a file first; see

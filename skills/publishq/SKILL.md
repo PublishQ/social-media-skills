@@ -162,8 +162,11 @@ retrying.
   check the profile first, because a retry can publish it twice.
 - `canRetry: false` means the same request will be refused again. Fix the cause
   first: a dead token needs the **human in the loop** to reconnect the account.
-- Before retrying, look the error up on `https://publishq.com/<platform>-errors`
-  (`twitter-errors` for X) to see what it means and how to fix it.
+- Before retrying, look up the account's `errorMessage` (what the platform said,
+  including any error code in it) on `https://publishq.com/<platform>-errors`,
+  where `<platform>` is the account's `platform` in lowercase (`twitter-errors`
+  for X), to see what it means and how to fix it. Search for that text, not
+  `failure.title`.
 
 Then retry that one account:
 
