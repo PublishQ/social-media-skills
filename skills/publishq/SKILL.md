@@ -143,6 +143,12 @@ it takes.
 
 **Done when the returned JSON shows the state the user asked for.**
 
+A create or update can succeed and still return `warnings`: one entry per account,
+with a `code` and a `message`, for something that may make that platform refuse the
+post or change the media before it goes out (an image converted or resized, text a
+platform counts as extra links). The CLI prints them to stderr. Pass each one on to
+the user, and fix the post when the message says the platform will refuse it.
+
 Read an error before retrying: a rejected ratio, a dead token or an exhausted daily
 quota fails identically the second time. A dead token needs the **human in the
 loop** to reconnect the account — say so instead of retrying.
