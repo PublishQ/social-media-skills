@@ -33,7 +33,7 @@ elsewhere with the same names, arguments and JSON:
 ## 1. Reach a working CLI
 
 ```bash
-npm install -g @publishq/cli@latest
+npm install -g @publishq/cli@1.3.0
 pq accounts list --pretty
 ```
 
