@@ -60,7 +60,7 @@ The login is saved to `~/.publishq/config.json` and renews itself, and the local
 MCP server uses it too. If `pq login` says the link expired, run
 `pq login --no-wait` again and give the user the new link.
 
-Never ask the user to paste an API key into the chat, and never invent one. API
+An API key never goes in the chat: don't request one, and never invent one. API
 keys are for code and CI jobs, which have no browser to approve a login: see
 [SDK.md](SDK.md) and [API.md](API.md).
 
